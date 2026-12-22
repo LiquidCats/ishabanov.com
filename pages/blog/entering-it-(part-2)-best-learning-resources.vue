@@ -1,17 +1,3 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 10,
-  date: "2024-01-21",
-  title: "Entering IT (Part 2): Best Learning Resources",
-  description:
-    "Hey there! Are you ready to continue diving into the world of IT? Whether you’re just starting out or looking to polish your skills, I’ve got some resources lined up for you.",
-  tags: ["tech-education", "learn-coding", "it-careers", "digital-skills", "career"],
-  image: "/images/media/j0YQaFf7wCdEimbaV7sDq351Pxdir2GJjPxlbUy2.jpg",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 
@@ -19,7 +5,7 @@ definePageMeta({ path: "/blog/entering-it-(part-2)-best-learning-resources" });
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="entering-it-(part-2)-best-learning-resources">
     <p>Hey there! Are you ready to continue diving into the world of IT? Whether you’re just starting out or looking to polish your skills, I’ve got some resources lined up for you.</p>
     <h2>Let’s Start with the Basics</h2>
     <ul>

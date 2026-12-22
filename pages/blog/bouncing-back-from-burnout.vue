@@ -1,38 +1,14 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 8,
-  date: "2023-12-24",
-  title: "Bouncing Back from Burnout",
-  description:
-    "Hey everyone! Remember when we talked about how tough it can be to spot a toxic company during the hiring stage? Well, navigating such an environment can amplify professional burnout. I want to share my journey through this, diving deeper into the complexities of burnout in a toxic IT company. This isn't just a story; it's a survival guide packed with insights and strategies.",
-  tags: [
-    "workplace-culture",
-    "burnout",
-    "burnout-in-tech",
-    "toxic-work-culture",
-    "work-life-balance",
-    "career-resilience",
-    "mental-health-in-tech",
-  ],
-  image: "/images/media/Gdk3nHhd9RYBl7X1KHhqU79ERSKEOAUB5P2RiQl1.jpg",
-  readingTime: "7 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="bouncing-back-from-burnout">
     <p>Hey everyone! Remember when we talked about how tough it can be to spot a toxic company during the hiring stage? Well, navigating such an environment can amplify professional burnout. I want to share my journey through this, diving deeper into the complexities of burnout in a toxic IT company. This isn't just a story; it's a survival guide packed with insights and strategies.</p>
     <h2>Understanding Burnout</h2>
     <p>First things first, what is professional burnout? It's not just a fancy term for feeling tired on a Monday morning. Burnout in IT can feel like hitting a wall – you're emotionally drained, your motivation has left the building, and even the simplest tasks feel like climbing Mount Everest. It's important to recognize these signs early because, let's face it, we're not robots (yet!).</p>
     <p>So, what happens when you find yourself in a less‑than‑ideal work environment? Burnout in a toxic IT setting isn't just about feeling tired or disengaged. It's like being stuck in quicksand – the more you struggle, the deeper you sink. It's crucial to recognize these signs and understand that it's not just about workload, but also the negative vibes that drain your energy and enthusiasm.</p>
     <h2>What To Do With This</h2>
-    <NuxtImg src="/images/media/Gdk3nHhd9RYBl7X1KHhqU79ERSKEOAUB5P2RiQl1.jpg" alt="Burnout Illustration" />
     <h3>Unplug and Recharge</h3>
     <p>In a toxic environment, unplugging is your lifeline. It's about more than just taking a break from your devices; it's about mental detox. Try activities that rejuvenate your spirit. Whether it's hiking, painting, or just enjoying a quiet cup of coffee, find what refuels you and make it a non‑negotiable part of your routine.</p>
     <h3>Set Boundaries</h3>

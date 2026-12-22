@@ -1,31 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 3,
-  date: "2023-11-19",
-  title: "You Will Never Be Fully Secured with PHP",
-  description:
-    "In the evolving world of software development, security remains a paramount concern, especially when dealing with financial data. A reflection on past experiences reveals insightful lessons, particularly regarding the use of PHP in web development. While PHP offers ease of use and quick development turnaround, it inherently possesses certain security vulnerabilities that are crucial for developers to understand. This article delves into these challenges, underscoring the importance of vigilance in the realm of web security.",
-  tags: [
-    "#docker-security-risks",
-    "#cybersecurity",
-    "#security",
-    "#php",
-    "#php-application-vulnerabilities",
-    "#vulnerabilities",
-  ],
-  image: "/images/media/L4rtitb9GzgrjhGrthMIl1PUAxEloc1503tcVnYm.jpg",
-  readingTime: "5 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="you-will-never-be-fully-secured-with-php">
     <p>
       In the evolving world of software development, security remains a paramount
       concern, especially when dealing with financial data. A reflection on past

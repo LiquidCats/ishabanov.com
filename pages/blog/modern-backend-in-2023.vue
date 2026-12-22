@@ -1,31 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 4,
-  date: "2023-11-25",
-  title: "Modern Backend in 2023",
-  description:
-    "2023 is coming to an end, and it's the perfect time to chat about what modern backend development really is. In a nutshell, it's about building the powerhouse of apps and websites with the latest tech. We're talking about cool trends like microservices – tiny, independent units making your apps super flexible. There's also serverless computing, which is like having magic at your fingertips, handling all the server stuff so you don't have to. And APIs? They’re like secret tunnels that let different apps communicate. Plus, we’ve got the latest in Docker, Kubernetes, AI, and cloud-native development. It's not just about coding in Python, JavaScript, or Go, but also about the new frameworks that are changing the game. We’ll also dive into how DevOps and CI/CD can make life as a coder way smoother, and why keeping your data safe is more important than ever. This article is a fun, friendly guide to all that and more. It's for anyone curious about backend tech in 2023, and I promise it’s as exciting as it sounds!",
-  tags: [
-    "software-development",
-    "software-architecture",
-    "PHP",
-    "backend-future",
-    "tech-innovation-insight",
-    "modern-dev-trends",
-  ],
-  image: "/images/media/T78JR7d0MITYE2fxI7Uig1tbig8aKbwaS5vETTch.jpg",
-  readingTime: "7 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="modern-backend-in-2023">
     <h2>Introduction</h2>
     <p>
       2023 is coming to an end, and it's the perfect time to chat about what
@@ -78,6 +56,9 @@ import BlogArticle from "@/components/organisms/BlogArticle.vue";
     <NuxtImg
       src="/images/media/yS8qvzCnJh7do3eq5LFTeVbQ4FxRsvz0bDGhUgZr.jpg"
       alt="API Illustration"
+      width="1792"
+      height="1024"
+      loading="lazy"
     />
     <p>
       APIs are the backbone of modern web applications. An API-first approach

@@ -1,24 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 2,
-  date: "2023-11-11",
-  title: "My Journey Beyond the Hype of Microservices",
-  description:
-    "As a software developer in the constantly evolving tech landscape, I once viewed microservices as the ultimate solution to all architectural problems. However, my journey through various projects has taught me that this isn't always the case. I've learned the hard way that microservices aren't the one‑size‑fits‑all solution they're often touted to be.",
-  tags: ["#software-development", "#software-architecture", "#microservices"],
-  image: "/images/media/q3X286VnOkkaADEi6DiR1SXEjKOpWcUsObtZDlhw.jpg",
-  readingTime: "5 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="my-journey-beyond-the-hype-of-microservices">
     <p>
       As a software developer in the constantly evolving tech landscape, I once
       viewed microservices as the ultimate solution to all architectural

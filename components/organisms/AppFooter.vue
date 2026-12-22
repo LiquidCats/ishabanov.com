@@ -1,10 +1,34 @@
 <script setup lang="ts">
-import Text from "@/components/atoms/typography/Text.vue";
-
+import { menu, socials } from "@/store/static";
 </script>
 
 <template>
-    <footer class="max-w-3xl mx-3 md:mx-auto bg-zinc-800 mt-3 mb-0 rounded-t-2xl px-6 pt-6 pb-3 text-zinc-50 text-right">
-      <Text as="span" class="text-zinc-50">&copy; Ilia Shabanov</Text>
-    </footer>
+  <footer class="border-t">
+    <div
+      class="frame flex flex-col gap-6 py-8 text-sm text-muted-foreground md:flex-row md:justify-between"
+    >
+      <p>&copy; {{ new Date().getFullYear() }} Ilya Shabanov</p>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-3">
+          <li v-for="item in menu" :key="item.text">
+            <NuxtLink
+              :to="item.link"
+              class="inline-block py-0.5 transition-colors hover:text-foreground"
+              >{{ item.text }}</NuxtLink
+            >
+          </li>
+        </ul>
+      </nav>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3">
+        <li v-for="item in socials" :key="item.text">
+          <a
+            :href="item.link"
+            rel="me noopener"
+            class="inline-block py-0.5 transition-colors hover:text-foreground"
+            >{{ item.text }}</a
+          >
+        </li>
+      </ul>
+    </div>
+  </footer>
 </template>

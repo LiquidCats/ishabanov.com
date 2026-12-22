@@ -1,32 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 5,
-  date: "2023-12-02",
-  title: "How to Choose the Right Backend Architecture",
-  description:
-    "Hey there! Today, I want to chat about something that's been a big part of my coding life: backend architectural patterns. If you're like me, you've probably found yourself lost in this maze more than once. So, let's break it down, shall we?",
-  tags: [
-    "DDD",
-    "domain-driven-design",
-    "software-development",
-    "software-architecture",
-    "microservices",
-    "programming-best-practices",
-    "development-strategies",
-  ],
-  image: "/images/media/CyILkJWkyLLSsZEnBHMlQWsseVrb5Fc3wCOXkgN4.jpg",
-  readingTime: "10 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="how-to-choose-the-right-backend-architecture">
     <p>
       Hey there! Today, I want to chat about something that's been a big part of
       my coding life: backend architectural patterns. If you're like me, you've
@@ -37,6 +14,9 @@ import BlogArticle from "@/components/organisms/BlogArticle.vue";
     <NuxtImg
       src="/images/media/banD0S7U2bSauhXgGTpLIA9ttBKAzKGgmYiy5Ad7.jpg"
       alt="Backend Patterns"
+      width="1792"
+      height="1024"
+      loading="lazy"
     />
     <h3>The Monolith</h3>
     <p>
@@ -111,6 +91,9 @@ import BlogArticle from "@/components/organisms/BlogArticle.vue";
     <NuxtImg
       src="/images/media/w3MiHHk5B2x1TNf4jYovuLbewIJBaDFUbhknQJlf.jpg"
       alt="Decision Crossroads"
+      width="1792"
+      height="1024"
+      loading="lazy"
     />
     <p>After exploring various architectural patterns, you might wonder, "How do I choose the right one for my project?" Well, here's some advice from my own experiences, a sort of playbook, if you will.</p>
     <h3>Understand Your Project Requirements</h3>

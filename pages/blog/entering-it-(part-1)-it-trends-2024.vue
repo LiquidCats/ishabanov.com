@@ -1,18 +1,3 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 9,
-  date: "2024-01-09",
-  title: "Entering IT (Part 1): IT Trends 2024",
-  description:
-    "2024 has just begun, and it's a great time for new beginnings! I'm excited to kick off a series of articles about starting a career in Information Technology (IT). We'll begin with the basics, focusing on the latest trends in IT. In this article, I aim to simplify and explain the top IT trends of the year, making them easy to understand. Let's dive into the exciting world of IT together!",
-  tags: ["cybersecurity", "artificial-intelligence", "cloud-computing", "IoT", "tech-trends"],
-  image: "/images/media/t3WzOP9QVP4KmMzLgRL3Z4xNNmNSAexhA9ZJ6xyF.jpg",
-  readingTime: "6 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 
@@ -20,7 +5,7 @@ definePageMeta({ path: "/blog/entering-it-(part-1)-it-trends-2024" });
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="entering-it-(part-1)-it-trends-2024">
     <p>2024 has just begun, and it's a great time for new beginnings! I'm excited to kick off a series of articles about starting a career in Information Technology (IT). We'll begin with the basics, focusing on the latest trends in IT. In this article, I aim to simplify and explain the top IT trends of the year, making them easy to understand. Let's dive into the exciting world of IT together!</p>
     <h2>Trend 1: AI – The Brain Behind the Scenes</h2>
     <p>Artificial Intelligence (AI) isn't just a buzzword anymore; it's the powerhouse driving a multitude of industries. In 2024, AI is more than just an assistant; it's a decision-maker. From healthcare diagnostics to personalized shopping experiences, AI is everywhere. What's fascinating is how AI is evolving to be more empathetic and intuitive, almost like it's getting a mind of its own!</p>

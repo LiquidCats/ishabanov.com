@@ -1,63 +1,48 @@
 <script setup lang="ts">
-import type { BlogPost, BlogPostMetadata } from "@/types/content";
-import { ChevronLeft } from "lucide-vue-next";
-import Heading from "@/components/atoms/typography/Heading.vue";
+import { posts } from "@/data/posts";
 import PostCard from "@/components/molecules/PostCard.vue";
 
-const router = useRouter();
+const description =
+  "Essays by Ilya Shabanov on backend architecture, performance, security, and working in software.";
+
 useSeoMeta({
-  titleTemplate: (titleChunk) => titleChunk + " - Blog",
-  ogTitle: "Blog",
-  ogDescription: "Ilya Shabanov's Blog",
+  title: "Writing",
+  description,
+  ogTitle: "Writing — Ilya Shabanov",
+  ogDescription: description,
 });
 
-const modules = import.meta.glob<BlogPostMetadata>(["./*.vue", "!./index.vue"], {
-  eager: true,
-  import: "post",
-});
-
-const posts: BlogPost[] = Object.entries(modules)
-  .map(([path, post]) => ({ ...post, slug: path.slice(2, -4) }))
-  .sort((a, b) => b.date.localeCompare(a.date));
-
-const postChunks: BlogPost[][] = [];
-for (let i = 0; i < posts.length; i += 4) {
-  postChunks.push(posts.slice(i, i + 4));
-}
-
+const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map(
+  (year) => ({ year, posts: posts.filter((p) => p.date.startsWith(year)) }),
+);
 </script>
 
 <template>
-  <div class="lg:max-w-3/4 xl:max-w-2/3 mx-auto space-y-3 mt-6">
-    <div>
-      <Button as-child>
-        <NuxtLink href="/"><ChevronLeft class="size-5" />Back</NuxtLink>
-      </Button>
-    </div>
-    <Heading level="1" class="text-4xl md:text-6xl font-black"> Blog </Heading>
-    <hr class="mb-3" />
-    <div class="space-y-3">
-      <div
-        v-for="(chunk, index) in postChunks"
-        :key="index"
-        :class="{
-          'grod-cols-1 lg:grid-rows-1 lg:grid-cols-1': chunk.length === 1,
-          'grod-cols-1 lg:grid-rows-1 lg:grid-cols-2': chunk.length === 2,
-          'grod-cols-1 lg:grid-rows-2 lg:grid-cols-2': chunk.length === 3,
-          'grod-cols-1 lg:grid-rows-2 lg:grid-cols-5': chunk.length === 4,
-        }"
-        class="grid gap-3"
-      >
-        <PostCard
-          v-for="(post, index) in chunk"
-          :item="post"
-          :class="{
-            'col-span-3': (index === 0 || index === 3) && chunk.length === 4,
-            'col-span-2': (index === 1 || index === 2) && chunk.length === 4,
-          }"
-          :key="post.slug"
-        />
+  <div class="frame pt-14 md:pt-24">
+    <h1 class="text-display font-medium">Writing</h1>
+    <p
+      class="mt-6 mb-20 max-w-[34rem] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed"
+    >
+      Notes on backend architecture, performance, and security, and on what a
+      career in software is like from the inside.
+    </p>
+    <section
+      v-for="group in years"
+      :key="group.year"
+      :aria-labelledby="`y${group.year}`"
+      class="section"
+    >
+      <div class="md:col-span-3">
+        <h2
+          :id="`y${group.year}`"
+          class="text-xl font-medium tracking-tight tabular-nums md:sticky md:top-20"
+        >
+          {{ group.year }}
+        </h2>
       </div>
-    </div>
+      <ul>
+        <PostCard v-for="post in group.posts" :key="post.slug" :item="post" />
+      </ul>
+    </section>
   </div>
 </template>

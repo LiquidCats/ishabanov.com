@@ -1,41 +1,35 @@
 <script setup lang="ts">
-import dayjs from "dayjs";
 import type { BlogPost } from "@/types/content";
-import Tag from "@/components/atoms/Tag.vue";
-import Text from "@/components/atoms/typography/Text.vue";
+import { formatDate } from "@/lib/date";
 
-interface Props {
-  item: BlogPost;
-}
-defineProps<Props>();
+withDefaults(defineProps<{ item: BlogPost; level?: "h2" | "h3" }>(), {
+  level: "h3",
+});
 </script>
 
 <template>
-  <Card
-    class="shadow-xl h-full overflow-clip relative group"
-    :class="{ 'pt-0': item.image }"
+  <li
+    class="group relative grid gap-x-8 gap-y-3 border-t py-7 first:border-t-0 first:pt-0 lg:grid-cols-9"
   >
-    <NuxtLink class="absolute -inset-px z-1" :to="`/blog/${item.slug}`" />
-
-    <div v-if="item.image" class="w-full h-72 overflow-clip relative">
-      <NuxtImg
-        class="absolute object-cover w-full h-full z-0 group-hover:scale-110 ease-in-out transition-transform duration-300"
-        :src="item.image"
-        :alt="item.title"
-      />
-    </div>
-
-    <CardHeader>
-      <small class="text-sm text-zinc-500">{{ dayjs().to(item.date) }}</small>
-      <CardTitle class="text-2xl">{{ item.title }}</CardTitle>
-      <div class="flex flex-wrap gap-1">
-        <Tag v-for="tag in item.tags" :key="tag">{{ tag }}</Tag>
-      </div>
-    </CardHeader>
-    <CardContent class="space-y-3">
-      <Text class="line-clamp-5">
+    <p class="meta flex flex-wrap gap-x-5 lg:col-span-2 lg:flex-col lg:gap-y-1 lg:pt-1">
+      <time :datetime="item.date">{{ formatDate(item.date) }}</time>
+      <span>{{ item.topic }}</span>
+      <span v-if="item.readingTime">{{ item.readingTime }}</span>
+    </p>
+    <div class="max-w-[44rem] lg:col-span-7">
+      <component
+        :is="level"
+        class="text-xl font-medium tracking-tight text-balance md:text-2xl"
+      >
+        <NuxtLink
+          :to="`/blog/${item.slug}`"
+          class="transition-colors group-hover:text-accent after:absolute after:inset-0"
+          >{{ item.title }}</NuxtLink
+        >
+      </component>
+      <p class="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">
         {{ item.description }}
-      </Text>
-    </CardContent>
-  </Card>
+      </p>
+    </div>
+  </li>
 </template>

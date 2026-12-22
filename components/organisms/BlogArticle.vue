@@ -1,50 +1,109 @@
 <script setup lang="ts">
-import dayjs from "dayjs";
-import { ChevronLeft } from "lucide-vue-next";
-import type { BlogPostMetadata } from "@/types/content";
-import Heading from "@/components/atoms/typography/Heading.vue";
-import Tag from "@/components/atoms/Tag.vue";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { posts } from "@/data/posts";
+import { formatDate } from "@/lib/date";
+import { siteUrl } from "@/store/static";
 
-const props = defineProps<{ post: BlogPostMetadata }>();
+const props = defineProps<{ slug: string }>();
+
+const index = posts.findIndex((item) => item.slug === props.slug);
+const post = posts[index];
+if (!post) {
+  throw createError({ statusCode: 404, message: `Unknown post: ${props.slug}` });
+}
+const next = posts[index + 1] ?? posts[0]!;
+
+const tags = post.tags.map((tag) => tag.replace(/^#/, "").replaceAll("-", " "));
+const summary =
+  post.description.length > 160
+    ? post.description.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+    : post.description;
 
 useSeoMeta({
-  title: () => `${props.post.title} - Blog`,
-  ogTitle: () => props.post.title,
-  ogDescription: () => props.post.description,
+  title: post.title,
+  description: summary,
+  ogTitle: post.title,
+  ogDescription: summary,
+  ogType: "article",
+  articlePublishedTime: post.date,
+  ...(post.image && {
+    ogImage: siteUrl + post.image,
+    twitterCard: "summary_large_image" as const,
+  }),
+});
+
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: summary,
+        datePublished: post.date,
+        image: post.image && siteUrl + post.image,
+        author: { "@type": "Person", name: "Ilya Shabanov", url: siteUrl },
+      }),
+    },
+  ],
 });
 </script>
 
 <template>
-  <section class="lg:max-w-2/3 mx-auto space-y-3 mt-6">
-    <div>
-      <Button as-child>
-        <NuxtLink href="/blog"><ChevronLeft class="size-5" />Back</NuxtLink>
-      </Button>
-    </div>
+  <article class="frame pt-10 md:pt-16">
+    <header class="grid gap-x-8 gap-y-8 pb-12 md:grid-cols-12 md:pb-16">
+      <p class="md:col-span-3">
+        <NuxtLink class="link" to="/blog">All writing</NuxtLink>
+      </p>
+      <h1 class="text-title font-medium text-balance md:col-span-9">
+        {{ post.title }}
+      </h1>
+    </header>
 
-    <Card class="bg-zinc-50">
-      <CardHeader class="space-y-3">
-        <small class="text-sm text-gray-500">
-          published at: {{ dayjs().to(post.date) }}
-        </small>
-        <Heading level="1" class="text-4xl md:text-6xl font-black">
-          {{ post.title }}
-        </Heading>
-        <div class="flex flex-wrap gap-1">
-          <Tag v-for="tag in post.tags" :key="tag">{{ tag }}</Tag>
-        </div>
+    <div class="section">
+      <div class="md:col-span-3">
+        <dl class="meta flex flex-wrap gap-x-8 gap-y-4 md:sticky md:top-20 md:flex-col">
+          <div>
+            <dt class="sr-only">Published</dt>
+            <dd>
+              <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+            </dd>
+          </div>
+          <div>
+            <dt class="sr-only">Topic</dt>
+            <dd>{{ post.topic }}</dd>
+          </div>
+          <div v-if="post.readingTime">
+            <dt class="sr-only">Reading time</dt>
+            <dd>{{ post.readingTime }} read</dd>
+          </div>
+          <div class="w-full md:mt-4 md:border-t md:pt-4">
+            <dt class="sr-only">Tags</dt>
+            <dd>{{ tags.join(", ") }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
         <NuxtImg
           v-if="post.image"
           :src="post.image"
-          :alt="post.title"
-          class="rounded-xl mx-auto"
+          alt=""
+          width="1792"
+          height="1024"
+          fetchpriority="high"
+          class="mb-12 aspect-7/4 h-auto w-full max-w-[56rem] object-cover"
         />
-      </CardHeader>
-      <CardContent>
-        <article class="blog-prose"><slot /></article>
-      </CardContent>
-    </Card>
-  </section>
+        <div class="prose"><slot /></div>
+        <p class="mt-20 max-w-[42.5rem] border-t pt-6">
+          <span class="meta block">Next article</span>
+          <NuxtLink
+            class="mt-2 inline-block text-xl font-medium tracking-tight transition-colors hover:text-accent"
+            :to="`/blog/${next.slug}`"
+            >{{ next.title }}</NuxtLink
+          >
+        </p>
+      </div>
+    </div>
+  </article>
 </template>
