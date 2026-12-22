@@ -1,23 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 6,
-  date: "2023-12-09",
-  title: "The Dark Side of IT",
-  description:
-    "In the world of IT, where the future seems to be crafted from lines of code and innovative tech solutions, the grass isn't always as green as it appears. As someone who's been in the thick of this field, I want to share my first‑hand experience about the less glamorous side of working in IT.",
-  tags: ["it-life-realities", "behind-the-screens", "tech-toll-truths"],
-  readingTime: "5 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="the-dark-side-of-it">
     <p>In the world of IT, where the future seems to be crafted from lines of code and innovative tech solutions, the grass isn't always as green as it appears. As someone who's been in the thick of this field, I want to share my first‑hand experience about the less glamorous side of working in IT.</p>
     <h2>Constant Learning Pressure</h2>
     <p>The tech world moves at lightning speed. New programming languages, tools, and technologies pop up almost daily. Keeping up can be exhilarating but also exhausting. There's this unspoken rule that you always need to be learning, always on top of the latest trends. This relentless pressure to stay relevant can be overwhelming, especially when you're juggling work and personal life.</p>

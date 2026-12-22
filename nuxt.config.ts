@@ -14,10 +14,12 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Ilya Shabanov - Back-End Engineer',
-      bodyAttrs: {
-        class: 'z-0 relative bg-zinc-100 dark:bg-zinc-900',
-      },
+      script: [
+        // Runs before first paint, so the stored or system theme never flashes.
+        {
+          innerHTML: `try{var t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')`,
+        },
+      ],
       link: [
         // Basic favicon
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -37,10 +39,11 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' }
       ],
       meta: [
-        { name: 'description', content: 'Ilya Shabanov - Back-End Engineer' },
+        { name: 'theme-color', content: '#f4f5f3', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#101113', media: '(prefers-color-scheme: dark)' },
       ],
       charset: 'utf-8',
-      viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+      viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: {
         lang: 'en'
       },
@@ -52,23 +55,9 @@ export default defineNuxtConfig({
     id: 'G-5WBHV3DLQ3'
   },
 
-  shadcn: {
-    /**
-     * Prefix for all the imported component
-     */
-    prefix: '',
-    /**
-     * Directory that the component lives in.
-     * @default "./components/ui"
-     */
-    componentDir: './components/ui'
-  },
-
   modules: [
     '@nuxt/image',
     'nuxt-gtag',
-    'shadcn-nuxt',
-    'motion-v/nuxt',
     '@nuxt/scripts',
   ],
 })

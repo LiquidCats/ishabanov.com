@@ -1,24 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 1,
-  date: "2023-11-04",
-  title: "Navigating Domain-Driven Design: A Prudent Approach to Software Development",
-  description:
-    "Not too long ago, I celebrated my 8‑year journey in the field of Information Technology, and it has spurred me to contemplate sharing my valuable experiences in this domain.As a seasoned software developer, I have traversed the intricate landscape of Domain‑Driven Design (DDD), an approach highly esteemed in the realm of software development. DDD is renowned for its ability to create robust domain models and establish a domain‑specific language, ultimately bridging the communication gap between developers and domain experts. However, my experience has revealed that while DDD offers significant advantages, it may not be the panacea for every project. Join me as we explore the potential pitfalls of DDD that I have encountered and discern when it is prudent to employ this approach.",
-  tags: ["domain-driven-design", "software-development", "DDD"],
-  image: "/images/media/Ud0PONSeR77wo8capSwVVOHF61NwBy6zMaEgOuV8.jpg",
-  readingTime: "4 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="navigating-domain-driven-design-a-prudent-approach-to-software-development">
     <p>
       Not too long ago, I celebrated my 8‑year journey in the field of
       Information Technology, and it has spurred me to contemplate sharing my
@@ -35,10 +20,6 @@ import BlogArticle from "@/components/organisms/BlogArticle.vue";
       me as we explore the potential pitfalls of DDD that I have encountered
       and discern when it is prudent to employ this approach.
     </p>
-    <NuxtImg
-      src="/images/media/Ud0PONSeR77wo8capSwVVOHF61NwBy6zMaEgOuV8.jpg"
-      alt="Upset Developer"
-    />
     <h2>Overcomplicating the Simple</h2>
     <p>
       Imagine deploying cutting‑edge drone technology for the humble task of

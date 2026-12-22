@@ -1,24 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 13,
-  date: "2024-04-27",
-  title: "Will AI take over my job in the future?",
-  description:
-    "In the dynamic landscape of technology, Artificial Intelligence (AI) is no longer just a buzzword but a pivotal force reshaping the IT industry. As IT professionals, understanding the implications of AI is crucial not only for staying relevant but also for harnessing its potential to enhance our work. This article delves into how AI is integrated into various IT domains, addresses the prevalent concerns about job security, and highlights the evolving synergy between human intellect and machine learning.",
-  tags: ["artificial-intelligence", "it-careers", "it-industry", "skill-development"],
-  image: "/images/media/syWfeBY087amQ8SrkLD7JYJvnABJaBsUAfMBwcOs.jpg",
-  readingTime: "6 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="will-ai-take-over-my-job-in-the-future">
     <h2>Introduction</h2>
     <p>In the dynamic landscape of technology, Artificial Intelligence (AI) is no longer just a buzzword but a pivotal force reshaping the IT industry. As IT professionals, understanding the implications of AI is crucial not only for staying relevant but also for harnessing its potential to enhance our work. This article delves into how AI is integrated into various IT domains, addresses the prevalent concerns about job security, and highlights the evolving synergy between human intellect and machine learning.</p>
     <h2>Understanding AI and Its Role in IT</h2>
@@ -41,6 +26,9 @@ import BlogArticle from "@/components/organisms/BlogArticle.vue";
     <NuxtImg
       src="/images/media/wY9mYRSPiXGQmo9avYsTgm7fOdmj73G9hnOgjNKy.jpg"
       alt="A modern office environment in an anime style, featuring IT professionals interacting with futuristic AI technology."
+      width="1792"
+      height="1024"
+      loading="lazy"
     />
     <h2>Skills to Develop to Stay Relevant</h2>
     <p>Adapting to the evolving tech landscape is essential. For IT professionals, developing a set of complementary skills is crucial to work alongside AI effectively.</p>

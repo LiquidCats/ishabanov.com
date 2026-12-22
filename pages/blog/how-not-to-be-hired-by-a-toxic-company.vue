@@ -1,31 +1,9 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 7,
-  date: "2023-12-18",
-  title: "How Not to Be Hired by a Toxic Company",
-  description:
-    "With eight years of experience in software engineering, I've seen how toxic work environments can impact one's career and well‑being. Here's an expanded guide to help you avoid such companies.",
-  tags: [
-    "carreer",
-    "career-advice",
-    "job-search-tips",
-    "workplace-culture",
-    "interview-tips",
-    "healthy-workplace",
-  ],
-  image: "/images/media/dccdFMne0Svjmm3lRLPBAfedA2K6UozdtlByv39y.jpg",
-  readingTime: "6 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="how-not-to-be-hired-by-a-toxic-company">
     <p>With eight years of experience in software engineering, I've seen how toxic work environments can impact one's career and well‑being. Here's an expanded guide to help you avoid such companies.</p>
     <h2>Research the Company Culture</h2>
     <p>Understanding a company's culture is crucial. Look beyond the official website and explore:</p>

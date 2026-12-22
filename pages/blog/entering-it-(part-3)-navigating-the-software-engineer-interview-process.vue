@@ -1,27 +1,3 @@
-<script lang="ts">
-import type { BlogPostMetadata } from "@/types/content";
-
-export const post = {
-  legacyId: 12,
-  date: "2024-03-17",
-  title: "Entering IT (Part 3): Navigating the Software Engineer Interview Process",
-  description:
-    "The field of software engineering is as exciting as it is challenging, offering endless opportunities for creative problem‑solving and innovation. As you embark on your journey into this dynamic industry, one critical hurdle stands between you and your dream job: the interview process. This article aims to demystify the software engineer interview, offering a comprehensive guide on what to expect, from HR screening to the final offer, ensuring you walk into your interview prepared and confident.",
-  tags: [
-    "blog",
-    "post",
-    "LiquidCats",
-    "liquid-cats",
-    "software-development",
-    "career-advice",
-    "it-careers",
-    "tech-interview-preparation",
-  ],
-  image: "/images/media/IhAfcP3erhsmihp651IhsSJarYMH4iPrBeHLX6FW.jpg",
-  readingTime: "11 min",
-} satisfies BlogPostMetadata;
-</script>
-
 <script setup lang="ts">
 import BlogArticle from "@/components/organisms/BlogArticle.vue";
 
@@ -31,7 +7,7 @@ definePageMeta({
 </script>
 
 <template>
-  <BlogArticle :post="post">
+  <BlogArticle slug="entering-it-(part-3)-navigating-the-software-engineer-interview-process">
     <p>The field of software engineering is as exciting as it is challenging, offering endless opportunities for creative problem‑solving and innovation. As you embark on your journey into this dynamic industry, one critical hurdle stands between you and your dream job: the interview process. This article aims to demystify the software engineer interview, offering a comprehensive guide on what to expect, from HR screening to the final offer, ensuring you walk into your interview prepared and confident.</p>
     <h2>Interview Steps</h2>
     <h3>HR Screening</h3>

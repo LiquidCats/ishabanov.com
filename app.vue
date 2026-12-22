@@ -1,23 +1,37 @@
-<template>
-  <NuxtLoadingIndicator />
-  <NuxtLayout>
-    <TooltipProvider>
-      <NuxtPage />
-    </TooltipProvider>
-  </NuxtLayout>
-</template>
+<script setup lang="ts">
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import { siteUrl } from "@/store/static";
 
-<script lang="ts">
-import dayjs from "dayjs"; // ES 2015
-import relativeTime from "dayjs/plugin/relativeTime";
-import duration from "dayjs/plugin/duration";
-import { defineComponent } from "vue";
-import { TooltipProvider } from "@/components/ui/tooltip";
+const route = useRoute();
+const canonical = computed(() => siteUrl + route.path.replace(/(.)\/$/, "$1"));
 
-export default defineComponent({
-  components: { TooltipProvider },
+useHead({
+  titleTemplate: (title) =>
+    title ? `${title} — Ilya Shabanov` : "Ilya Shabanov — Senior Backend Engineer",
+  link: [
+    { rel: "canonical", href: canonical },
+    ...[geist, geistMono].map((href) => ({
+      rel: "preload" as const,
+      as: "font" as const,
+      type: "font/woff2" as const,
+      href,
+      crossorigin: "anonymous" as const,
+    })),
+  ],
 });
 
-dayjs.extend(relativeTime);
-dayjs.extend(duration);
+useSeoMeta({
+  ogSiteName: "Ilya Shabanov",
+  ogType: "website",
+  ogUrl: canonical,
+  twitterCard: "summary",
+});
 </script>
+
+<template>
+  <NuxtLoadingIndicator color="var(--accent)" :height="2" />
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
+</template>

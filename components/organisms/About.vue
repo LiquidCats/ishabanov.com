@@ -1,107 +1,89 @@
 <script setup lang="ts">
-import { LucideLightbulb, ArrowRight } from "lucide-vue-next";
-import Text from "@/components/atoms/typography/Text.vue";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import SectionHeading from "@/components/molecules/SectionHeading.vue";
-import { socials } from "@/store/static";
-// statcic file
-import person from "@/assets/images/person.jpeg";
-import { animate, stagger } from "motion-v";
+import person from "@/assets/images/person.webp";
 
-const aboutCointainerRef = useTemplateRef("about-container");
-const isInView = useInView(aboutCointainerRef, { amount: 0.3 });
-const appearOptions = {
-  opacity: [0, 1],
-  y: [50, 0],
-  scale: [0.9, 1],
-};
-const disappearOptions = {
-  opacity: [1, 0],
-  y: [0, 50],
-  scale: [1, 0.9],
-};
-
-watch(isInView, (inView) => {
-  if (!aboutCointainerRef.value) return;
-
-  const elems = aboutCointainerRef.value.querySelectorAll(":scope > div");
-  const options = inView ? appearOptions : disappearOptions;
-  animate(elems, options, {
-    delay: stagger(0.15),
-    type: "spring",
-    bounce: 0.2,
-    duration: 0.7,
-  });
-});
+const domains = [
+  {
+    name: "Backend & Distributed Systems",
+    text: "Services in Go and PHP. Microservice boundaries, domain-driven design, and the trade-offs between them.",
+    seen: "DDD at CoinsPaid and iMusician, architecture guidelines at PointPay",
+  },
+  {
+    name: "Blockchain Infrastructure",
+    text: "Bitcoin and Ethereum nodes, mempool tracking, fee prediction, P2P integrations, and payment gateways.",
+    seen: "Payment gateway at PointPay, address derivation at CoinsPaid",
+  },
+  {
+    name: "Security & Cryptography",
+    text: "Clustered address derivation, service authentication, secure communication, and trusted execution environments.",
+    seen: "Address derivation at CoinsPaid, permissions at Hemmersbach",
+  },
+  {
+    name: "Platform & Infrastructure",
+    text: "Docker Swarm, CI/CD pipelines, zero-downtime rolling updates, and storage and Redis tuning.",
+    seen: "Rolling updates at Everli, Docker Swarm at CoinsPaid",
+  },
+];
 </script>
 
 <template>
-  <section class="max-w-6xl space-y-3 mx-auto mb-10" id="about">
-    <SectionHeading>About</SectionHeading>
-    <div
-      ref="about-container"
-      class="grid lg:grid-cols-4 lg:grid-rows-1 md:grid-cols-1 md:grid-rows-2 gap-3"
-    >
-      <div
-        class="lg:col-span-3 md:col-span-2 col-span-1 bg-zinc-800 flex flex-col-reverse md:flex-row gap-6 dark:bg-zinc-50 border border-indigo-100 rounded-2xl p-6 shadow-xl shadow-zinc-500/20"
-      >
-        <div class="space-y-3">
-          <Text inverted as="div"
-            >Senior backend engineer with deep experience in building robust
-            systems using Go, PHP, and Docker. I specialize in blockchain
-            infrastructure—working hands-on with Bitcoin and Ethereum nodes,
-            mempool tracking, fee prediction models, and secure P2P
-            integrations. Passionate about clean architecture, high performance,
-            and exploring the intersection of backend and crypto
-            technologies.</Text
+  <section id="about" class="frame">
+    <div class="section">
+      <SectionHeading>About</SectionHeading>
+      <div>
+        <div class="grid gap-x-8 gap-y-10 lg:grid-cols-9">
+          <div
+            class="max-w-[42rem] space-y-6 text-xl leading-relaxed lg:col-span-6 md:text-2xl md:leading-relaxed"
           >
-          <div class="flex flex-wrap items-stretch justify-stretch gap-3">
-            <div
-              v-for="item in socials"
-              :class="[
-                item.classes,
-                'relative rounded-2xl duration-300 ease-in-out',
-                'px-6 py-1.5',
-                'ring-2 hover:ring-4 ring-zinc-50/30',
-                'text-zinc-300 dark:text-zinc-700',
-                'flex flex-row gap-1',
-              ]"
-            >
-              <a
-                :href="item.link"
-                :target="item.external ? '_blank' : '_self'"
-                class="absolute -inset-px"
-              />
-              <component :is="item.icon" class="size-5" />
-              <span class="text-zinc-300">{{ item.text }}</span>
-            </div>
+            <p>
+              I build the parts of a system that have to keep working when
+              nobody is watching: nodes, queues, payment flows, and the services
+              around them.
+            </p>
+            <p class="text-lg leading-relaxed text-muted-foreground">
+              I started in 2013 with CMS plugins and a booking system, then
+              moved through permissions engines, a crypto payment gateway, and a
+              music analytics product. Today I specialise in blockchain
+              infrastructure, working hands-on with Bitcoin and Ethereum nodes,
+              mempool tracking, fee prediction models, and secure P2P
+              integrations.
+            </p>
+            <p class="text-lg leading-relaxed text-muted-foreground">
+              I care about clean architecture and high performance, and I am
+              wary of patterns adopted for their own sake. I have written about
+              <NuxtLink
+                class="link text-foreground"
+                to="/blog/my-journey-beyond-the-hype-of-microservices"
+                >moving past microservices hype</NuxtLink
+              >
+              for that reason.
+            </p>
           </div>
-        </div>
-
-        <div>
-          <Avatar
-            class="size-48 mx-auto bg-zinc-950 shadow-xl shadow-zinc-950/30"
-          >
-            <AvatarImage :src="person" />
-          </Avatar>
-        </div>
-      </div>
-
-      <div
-        class="border border-zinc-800 rounded-full flex flex-col gap-3 justify-center items-center p-12 text-center"
-      >
-        <NuxtLink
-          to="/blog"
-          class="group flex flex-col gap-3 justify-center items-center"
-        >
-          <LucideLightbulb
-            class="size-12 group-hover:stroke-yellow-500 group-hover:-translate-y-1 duration-300"
+          <img
+            :src="person"
+            alt="Portrait of Ilya Shabanov"
+            width="560"
+            height="563"
+            loading="lazy"
+            class="h-auto w-56 grayscale lg:col-span-3 lg:w-full"
           />
-          <Text as="span"
-            >my thoughts and insights on IT in my person blog
-            <ArrowRight class="inline group-hover:translate-x-0.5 duration-300"
-          /></Text>
-        </NuxtLink>
+        </div>
+
+        <dl class="mt-20 grid gap-x-8 sm:grid-cols-2">
+          <div
+            v-for="domain in domains"
+            :key="domain.name"
+            class="rise border-t pt-5 pb-10"
+          >
+            <dt class="text-lg font-medium tracking-tight">
+              {{ domain.name }}
+            </dt>
+            <dd class="mt-2 max-w-[26rem] leading-relaxed text-muted-foreground">
+              {{ domain.text }}
+            </dd>
+            <dd class="meta mt-4">{{ domain.seen }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>

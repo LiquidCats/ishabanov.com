@@ -18,10 +18,21 @@ Nuxt generates the Worker entry point in `.output/server` and its assets in
 
 ## Content
 
-Each blog post is a self-contained Vue page in `pages/blog`. Export its typed
-`post` metadata and write the article in the page template; the blog index
-discovers it automatically at build time. Experience entries live in
-`data/experience.ts`.
+Each blog post is a Vue page in `pages/blog`, named after its slug, that wraps
+the article in `BlogArticle`. Its metadata goes at the top of `data/posts.ts`,
+which feeds the home page, the blog index and the sitemap. Experience entries
+live in `data/experience.ts` and projects in `data/projects.ts`.
+
+Articles can use plain `pre > code`, `table`, and `figure` with an inline SVG. Give
+a `pre` that may scroll `tabindex="0"` so keyboard users can reach it.
+
+Colours, fonts and type sizes are defined once in `assets/css/main.css`.
+
+Check that metadata, pages and images agree with:
+
+```bash
+npm test
+```
 
 ## Cloudflare Workers
 

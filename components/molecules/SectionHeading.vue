@@ -1,8 +1,7 @@
-<script setup lang="ts">
-
-import Heading from "@/components/atoms/typography/Heading.vue";
-</script>
-
 <template>
-  <Heading level="2" class="text-5xl font-light"><slot></slot></Heading>
+  <div class="md:col-span-3">
+    <h2 class="text-xl font-medium tracking-tight md:sticky md:top-20">
+      <slot />
+    </h2>
+  </div>
 </template>
